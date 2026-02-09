@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Term Insurance Educational Portal</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --primary: #2563eb;
+            --text-gray: #4b5563;
+            --light-blue: #eef6ff;
+            --success: #16a34a;
+            --error: #dc2626;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #1f2937;
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 { color: var(--primary); }
+        
+        .info-paragraph {
+            background: var(--light-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        /* Quiz UI */
+        .quiz-area {
+            border-top: 2px solid #e5e7eb;
+            margin-top: 40px;
+            padding-top: 20px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 25px 0;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .q-card { margin-bottom: 20px; }
+        .q-text { font-weight: bold; margin-bottom: 10px; display: block; }
+        
+        .opt-label {
+            display: block;
+            padding: 12px;
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .opt-label:hover { background: #f3f4f6; border-color: var(--primary); }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        /* Certificate Styling */
+        #cert-page {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        #certificate {
+            text-align: center;
+            border: 10px double var(--gold);
+            padding: 50px;
+            background: #fff;
+            position: relative;
+            background-image: radial-gradient(circle, #ffffff 0%, #fffdf5 100%);
+        }
+
+        .cert-header { font-size: 50px; margin-bottom: 10px; }
+        .cert-title { color: #854d0e; font-family: 'Georgia', serif; font-size: 42px; margin: 0; }
+        .user-name { font-size: 38px; font-family: 'Brush Script MT', cursive, serif; color: #1e293b; border-bottom: 2px solid #1e293b; display: inline-block; padding: 0 30px; margin: 20px 0; }
+        
+        .seal {
+            width: 100px;
+            height: 100px;
+            background: var(--gold);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            margin: 20px auto;
+            border: 4px solid #b45309;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .back-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="content-page">
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Hub</a>
+            
+    <h1> Term Insurance</h1>
+
+    <div class="section-box">
+        <h2>1. The Pure Protection Concept</h2>
+        <p class="info-paragraph">
+            Term insurance acts as a financial safety net. It is a "pure life cover" meaning the entire premium goes towards covering the risk of life. It provides the highest amount of coverage for the lowest cost, ensuring your family's financial goals are met even in your absence.
+        </p>
+
+        
+
+        <h2>2. Fixed Premiums & Age Factors</h2>
+        <p class="info-paragraph">
+            The premium for a term plan is usually fixed for the entire duration of the policy. Buying early is highly recommended because premiums are significantly lower for younger individuals. Once issued, the company cannot increase your premium even if your health changes later.
+        </p>
+
+        <h2>3. Calculating Your Needs</h2>
+        <p class="info-paragraph">
+            Financial advisors recommend a life cover that is 15-20 times your annual income. You must also account for future inflation and major life milestones like children's education or marriage when deciding the sum assured.
+        </p>
+    </div>
+
+    <div class="quiz-area">
+        <h2>Certification Quiz</h2>
+        <p>Answer at least <b>3 out of 4</b> correctly to see your certificate.</p>
+        
+        <input type="text" id="userName" class="name-input" placeholder="Enter Your Full Name for Certificate">
+
+        <form id="quizForm">
+            <div class="q-card">
+                <span class="q-text">1. Term Insurance is best described as:</span>
+                <label class="opt-label"><input type="radio" name="q1" value="correct"> Pure risk protection with no maturity benefit</label>
+                <label class="opt-label"><input type="radio" name="q1" value="wrong"> A high-return investment scheme</label>
+            </div>
+
+            <div class="q-card">
+                <span class="q-text">2. Why should you buy term insurance early?</span>
+                <label class="opt-label"><input type="radio" name="q2" value="wrong"> To get a refund on premiums</label>
+                <label class="opt-label"><input type="radio" name="q2" value="correct"> To lock in a low premium for the entire term</label>
+            </div>
+
+            <div class="q-card">
+                <span class="q-text">3. What is the recommended life cover amount?</span>
+                <label class="opt-label"><input type="radio" name="q3" value="correct"> 15-20 times your annual income</label>
+                <label class="opt-label"><input type="radio" name="q3" value="wrong"> Only equal to one year's salary</label>
+            </div>
+
+            <div class="q-card">
+                <span class="q-text">4. What is 'Waiver of Premium'?</span>
+                <label class="opt-label"><input type="radio" name="q4" value="correct"> A rider that keeps the policy active if you become disabled</label>
+                <label class="opt-label"><input type="radio" name="q4" value="wrong"> A discount for paying with a credit card</label>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="submitQuiz()">Check Result & Certificate</button>
+        </form>
+        <div id="feedback"></div>
+    </div>
+</div>
+
+<div class="container" id="cert-page">
+    <div id="certificate">
+        <div class="cert-header">🏆</div>
+        <h1 class="cert-title">CERTIFICATE OF COMPLETION</h1>
+        <p style="font-size: 20px; margin: 10px 0;">This is to certify that</p>
+        <div class="user-name" id="display-name">Participant Name</div>
+        <p style="font-size: 18px;">Has successfully mastered the fundamentals of</p>
+        <h2 style="color: #1e293b; margin: 5px 0;">TERM INSURANCE & FINANCIAL PROTECTION</h2>
+        <p>Awarded on: <b>January 21, 2026</b></p>
+        
+        <div class="seal">VERIFIED<br>SPECIALIST</div>
+    </div>
+    <center>
+        <button class="back-btn" onclick="goBack()">⬅️ Back to Review</button>
+        <button class="btn-submit" style="width:auto; margin-left:10px; background:var(--success);" onclick="window.print()">Print/Save PDF</button>
+    </center>
+</div>
+
+<script>
+    function submitQuiz() {
+        const name = document.getElementById('userName').value;
+        const feedback = document.getElementById('feedback');
+        const form = new FormData(document.getElementById('quizForm'));
+        
+        if (!name.trim()) {
+            alert("Please enter your name to receive the certificate!");
+            return;
+        }
+
+        let score = 0;
+        for (let value of form.values()) {
+            if (value === "correct") score++;
+        }
+
+        if (score >= 3) {
+            feedback.style.display = "block";
+            feedback.style.background = "#dcfce7";
+            feedback.style.color = "#166534";
+            feedback.innerHTML = `Great Job! Score: ${score}/4. Showing your certificate now...`;
+            
+            setTimeout(() => {
+                document.getElementById('content-page').style.display = "none";
+                document.getElementById('cert-page').style.display = "block";
+                document.getElementById('display-name').innerText = name;
+            }, 1200);
+        } else {
+            feedback.style.display = "block";
+            feedback.style.background = "#fee2e2";
+            feedback.style.color = "#991b1b";
+            feedback.innerHTML = `You scored ${score}/4. You need at least 3 correct to get the certificate. <b>Try Again!</b>`;
+        }
+    }
+
+    function goBack() {
+        document.getElementById('cert-page').style.display = "none";
+        document.getElementById('content-page').style.display = "block";
+        document.getElementById('feedback').style.display = "none";
+        document.getElementById('quizForm').reset();
+    }
+</script>
+
+</body>
+</html>
